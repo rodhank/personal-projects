@@ -28,15 +28,15 @@
       f.appendChild(fr);
       $('#playerHelp').hidden = false;
     };
-    const direct = it.src || MEDIA + it.id + '.mp4';   // converted copy; Drive player if it isn't there yet
+    const direct = it.drive_only ? null : (it.src || MEDIA + it.id + '.mp4');   // converted copy; Drive player if it isn't there yet
     $('#playerHelp').hidden = true;
+    if (!it.src) $('#driveLink').href = 'https://drive.google.com/file/d/' + it.id + '/view';
     if (direct) {
       const v = document.createElement('video');
       v.src = direct; v.controls = true; v.autoplay = true; v.playsInline = true;
       if (!it.src) v.onerror = drive;   // direct copy missing: fall back to the Drive player
       f.appendChild(v);
     } else drive();
-    if (!it.src) $('#driveLink').href = 'https://drive.google.com/file/d/' + it.id + '/view';
     $('#prevBtn').style.visibility = $('#nextBtn').style.visibility = list.length > 1 ? 'visible' : 'hidden';
   }
   function close() {
@@ -79,6 +79,7 @@
   const FILTERS = [
     ['sel', 'נבחרות', (x) => x.sel],
     ['all', 'הכל', () => true],
+    ['interactive', 'Interactive', (x) => x.interactive === true],
     ['sound', 'מגיב לסאונד', (x) => x.tag === 'sound'],
     ['abstract', 'אבסטרקט', (x) => x.tag === 'abstract'],
   ];
@@ -90,7 +91,12 @@
       c.className = 'chip' + (k === filter ? ' on' : '');
       c.innerHTML = label + '<span class="n"></span>';
       c.querySelector('.n').textContent = S.td.filter(fn).length;
-      c.onclick = () => { filter = k; drawTd(); };
+      c.onclick = () => {
+        filter = k;
+        if (k === 'interactive') history.replaceState(null, '', '#/touchdesigner/interactive');
+        else if (location.hash === '#/touchdesigner/interactive') history.replaceState(null, '', '#/touchdesigner');
+        drawTd();
+      };
       chips.appendChild(c);
     }
     const fn = FILTERS.find((f) => f[0] === filter)[2];
@@ -121,7 +127,12 @@
   function route() {
     const h = (location.hash.replace(/^#\/?/, '') || 'home').split('?')[0];
     if (h === 'choose') return;
-    const p = pages.includes(h) ? h : 'home';
+    const interactiveRoute = h === 'touchdesigner/interactive';
+    const p = interactiveRoute ? 'touchdesigner' : (pages.includes(h) ? h : 'home');
+    if (interactiveRoute && filter !== 'interactive') {
+      filter = 'interactive';
+      drawn.td = 0;
+    }
     pages.forEach((x) => { $('#page-' + x).hidden = x !== p; });
     document.querySelectorAll('[data-nav]').forEach((a) => a.classList.toggle('active', a.dataset.nav === p));
     if (p === 'touchdesigner' && !drawn.td) { drawTd(); drawn.td = 1; }

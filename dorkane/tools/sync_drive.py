@@ -11,6 +11,7 @@ File name = title on the site. Put "1 ", "2 "... in front to set the order (the 
 Run: python3 sync_drive.py <root folder id>
 """
 import html, json, re, sys, urllib.request
+from pathlib import Path
 sys.path.insert(0, __file__.rsplit('/', 1)[0] if '/' in __file__ else '.')
 from titles import clean
 
@@ -71,13 +72,48 @@ for name, fid in folders(root):
             for fname, i in files(sid):
                 films.append({'t': title(fname), 'id': i, 'kind': kind})
 
+def public_videos(folder_id, visited):
+    if folder_id in visited:
+        return
+    visited.add(folder_id)
+    entries = listing(folder_id)
+    yield from sorted(
+        ((name, file_id) for kind, file_id, name in entries
+         if kind == 'file' and VIDEO_EXT.search(name)),
+        key=lambda item: order_key(item[0]),
+    )
+    for kind, child_id, name in entries:
+        if kind == 'folder':
+            yield from public_videos(child_id, visited)
+
 td.sort(key=lambda x: not x['sel'])  # selected first, keep order otherwise
 _seen = set(); td = [x for x in td if not (x['t'].lower() in _seen or _seen.add(x['t'].lower()))]  # same title twice: keep the first
 if not td and not films:
     sys.exit('Nothing found in the Drive folder (is it shared "anyone with the link"?). data.js left unchanged.')
 old = open('../data.js', encoding='utf-8').read()
 prev = json.loads(old[old.index('{'):old.rindex('}') + 1])
-data = {'reel': reel or prev.get('reel'), 'td': td or prev['td'], 'films': films or prev['films']}
+td = td or [item for item in prev['td'] if not item.get('drive_only')]
+interactive_config = Path(__file__).with_name('interactive-folder.txt')
+if interactive_config.exists():
+    interactive_root = interactive_config.read_text(encoding='utf-8').strip()
+    if re.fullmatch(r'[\w-]+', interactive_root) is None:
+        sys.exit('Invalid Interactive folder ID; catalog unchanged.')
+    by_id = {item['id']: item for item in td}
+    duplicate_config = interactive_config.with_name('interactive-duplicates.json')
+    duplicates = json.loads(duplicate_config.read_text(encoding='utf-8')) if duplicate_config.exists() else {}
+    interactive_videos = list(public_videos(interactive_root, set()))
+    drive_titles = {file_id: title(filename) for filename, file_id in interactive_videos}
+    for filename, file_id in interactive_videos:
+        if file_id in duplicates and drive_titles.get(duplicates[file_id]) == drive_titles[file_id]:
+            continue
+        if file_id in by_id:
+            by_id[file_id]['interactive'] = True
+            continue
+        item = {'t': title(filename), 'id': file_id, 'tag': 'interactive',
+                'sel': False, 'interactive': True, 'drive_only': True}
+        td.append(item)
+        by_id[file_id] = item
+data = {'reel': reel or prev.get('reel'), 'td': td, 'films': films or prev['films']}
 open('../data.js', 'w', encoding='utf-8').write(
     '// Built automatically from the Google Drive folder. Edit the Drive folder, not this file.\n'
     'window.SITE = ' + json.dumps(data, ensure_ascii=False, indent=1) + ';\n')

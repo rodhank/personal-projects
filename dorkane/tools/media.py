@@ -19,7 +19,7 @@ src = open('../data.js', encoding='utf-8').read()
 data = json.loads(src[src.index('{'):src.rindex('}') + 1])
 items = ([data['reel']] if data.get('reel') else []) + data['td'] + data['films']
 
-todo = [it for it in items if it['id'] + '.mp4' not in have]
+todo = [it for it in items if not it.get('drive_only') and it['id'] + '.mp4' not in have]
 print(len(items), 'works,', len(todo), 'to convert')
 for it in todo:
     if time.time() - t0 > TIME_BUDGET:
