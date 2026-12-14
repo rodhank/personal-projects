@@ -137,7 +137,11 @@
     };
     if (S.aiFolders) {
       addGrid(g, S.aiFolders.works.map(id => byId.get(id)).filter(Boolean));
-      S.aiFolders.folders.forEach(folder => drawFolder(folder, g, 1));
+      // Feature movies first on the site; leave the Drive order untouched.
+      const isMovies = folder => folder.name.trim().toLowerCase() === 'movies';
+      const folders = S.aiFolders.folders;
+      folders.filter(isMovies).concat(folders.filter(folder => !isMovies(folder)))
+        .forEach(folder => drawFolder(folder, g, 1));
     } else {
       addGrid(g, items);
     }
