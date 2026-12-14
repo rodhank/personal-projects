@@ -7,6 +7,7 @@ on:
     paths: ['dorkane/drive-folder.txt', 'dorkane/tools/**', '.github/workflows/dorkane-sync.yml']
 permissions:
   contents: write
+  pages: write
 concurrency:
   group: dorkane-sync
   cancel-in-progress: false
@@ -38,3 +39,17 @@ jobs:
           git commit -am "dorkane: update works from Google Drive"
           git pull --rebase -X theirs || true
           git push
+      - name: Request a Pages build when the live catalog is stale
+        run: |
+          set -euo pipefail
+          live=$(mktemp)
+          trap 'rm -f "$live"' EXIT
+          version=$(git rev-parse HEAD:dorkane/data.js)
+          if curl -fsSL --max-time 20 \
+              "https://rodhank.github.io/personal-projects/dorkane/data.js?v=$version" \
+              -o "$live" && cmp -s dorkane/data.js "$live"; then
+            echo "The live catalog is current."
+            exit 0
+          fi
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" \
+            --header "Accept: application/vnd.github+json" --jq '.status'
