@@ -1063,5 +1063,82 @@ window.SITE = {
    "kind": "film",
    "m": 1
   }
+ ],
+ "ai": [
+  {
+   "t": "Basalt Bridge - Interactive Floor Game Demo",
+   "id": "1WDXjq15mOKLGdIqoQmHLmqMnjiNK14PK",
+   "drive_only": true
+  },
+  {
+   "t": "ai drawings",
+   "id": "1ddNdiZlo36OEUQF0COfgAZRr3YgJ_pqT",
+   "drive_only": true
+  },
+  {
+   "t": "AI TALK WITH BUTTON live",
+   "id": "1Dyn8bWWf-yt7HgJaj5cf35DgLnT3Z8p5",
+   "drive_only": true
+  },
+  {
+   "t": "AI TALK WITH voice live",
+   "id": "1-afOkq7HGU2HR8M1PI05ZErlHmwPYKoU",
+   "drive_only": true
+  },
+  {
+   "t": "AIwithmusic",
+   "id": "1K6oT9WUu1i-9VzXgKQfelvUBYJrdbS4q",
+   "drive_only": true
+  },
+  {
+   "t": "canadian samson. with credit",
+   "id": "1InBorrAL6tb9X_3EJOs7-h0VlYrw_u82",
+   "drive_only": true
+  },
+  {
+   "t": "face tracking",
+   "id": "186kqf0Sq74t8aPbsD7CIu147FsPiev2L",
+   "drive_only": true
+  },
+  {
+   "t": "FACESWAP",
+   "id": "1svcTT0S7QzTWfEO1eZtzl2Uew8Q2xR5p",
+   "drive_only": true
+  },
+  {
+   "t": "i dreamt i was a butterfly final",
+   "id": "1be82O7o85nLnswQd6ekn_pA598gLN42d",
+   "drive_only": true
+  },
+  {
+   "t": "liquid fluo",
+   "id": "1Js4UfaMEXcqcpkvSVlN1xGggn2zJE0NE",
+   "drive_only": true
+  },
+  {
+   "t": "livefaceswap",
+   "id": "1TWMbIHVGbZTH6puVrtjIyHtysSHT1d4R",
+   "drive_only": true
+  },
+  {
+   "t": "liveshapeswap",
+   "id": "1VNzR8N06pAxbuHw8z3tONsbKPv0Om-1P",
+   "drive_only": true
+  },
+  {
+   "t": "masks",
+   "id": "1n1A0pxhpsXXHUNhXENBIWN5fOOn73xbl",
+   "drive_only": true
+  },
+  {
+   "t": "memory8",
+   "id": "1lXEelKnUgDzY7L-3PT-0IjKS56-DY6c9",
+   "drive_only": true
+  },
+  {
+   "t": "Wind Courier - Glider Game Demo",
+   "id": "1hV9FT3ooBpE8MP91cNmWQjSCSXFmdSR2",
+   "drive_only": true
+  }
  ]
 };

@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 
@@ -53,6 +53,10 @@
         <div class="choice-bg" id="choiceVideo"></div>
         <div class="choice-text"><span class="small">עבודות</span><h2>וידאו</h2><span class="go">לכל העבודות ←</span></div>
       </a>
+      <a class="choice choice-ai" href="#/ai">
+        <div class="choice-bg" id="choiceAi" aria-hidden="true"></div>
+        <div class="choice-text"><span class="small">עבודות</span><h2 lang="en" dir="ltr">AI Works</h2><span class="go">לכל העבודות ←</span></div>
+      </a>
     </div>
 
     <section class="about">
@@ -87,6 +91,15 @@
     <div class="grid films" id="shortGrid"></div>
   </section>
 
+  <!-- ============ AI WORKS ============ -->
+  <section id="page-ai" class="page" hidden>
+    <div class="page-head">
+      <h2 lang="en" dir="ltr">AI Works</h2>
+      <p>סרטים וניסויים שנוצרו עם כלי בינה מלאכותית. לחצו על עבודה כדי לצפות.</p>
+    </div>
+    <p class="ai-empty" id="aiEmpty" hidden>העבודות יוצגו כאן לאחר הסנכרון.</p>
+    <div class="grid films" id="aiGrid"></div>
+  </section>
   <!-- ============ CONTACT ============ -->
   <section id="page-contact" class="page" hidden>
     <div class="page-head center">
@@ -122,7 +135,7 @@
   </div>
 </div>
 
-<script src="data.js?v=4"></script>
-<script src="app.js?v=7"></script>
+<script src="data.js?v=5"></script>
+<script src="app.js?v=8"></script>
 </body>
 </html>

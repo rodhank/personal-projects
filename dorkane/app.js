@@ -112,17 +112,27 @@
     $('#shortHead').hidden = sg.hidden = !shorts.length;
     $('#filmHead').hidden = !shorts.length;
   }
+  function drawAi() {
+    const items = S.ai || [];
+    const g = $('#aiGrid'); g.innerHTML = '';
+    items.forEach((it, i) => g.appendChild(card(it, items, i, true)));
+    $('#aiEmpty').hidden = items.length !== 0;
+  }
   function drawChoices() {
     const pick = (arr, n) => arr.slice(0, n);
     const td = pick(S.td.filter((x) => x.sel), 6), vid = pick(S.films, 6);
-    for (const [el, arr] of [['#choiceTd', td], ['#choiceVideo', vid]]) {
+    const ai = S.ai || [];
+    const featured = ['1be82O7o85nLnswQd6ekn_pA598gLN42d', '1InBorrAL6tb9X_3EJOs7-h0VlYrw_u82'];
+    const aiPicks = pick(featured.map(id => ai.find(it => it.id === id)).filter(Boolean)
+      .concat(ai.filter(it => !featured.includes(it.id))), 6);
+    for (const [el, arr] of [['#choiceTd', td], ['#choiceVideo', vid], ['#choiceAi', aiPicks]]) {
       const box = $(el);
       arr.forEach((it) => { const im = new Image(); im.loading = 'lazy'; im.alt = ''; im.onerror = () => { im.style.visibility = 'hidden'; }; im.src = thumb(it.id, 480); box.appendChild(im); });
     }
   }
 
   // ---------------- routing (#/touchdesigner, #/video, #/contact)
-  const pages = ['home', 'touchdesigner', 'video', 'contact'];
+  const pages = ['home', 'touchdesigner', 'video', 'ai', 'contact'];
   let drawn = {};
   function route() {
     const h = (location.hash.replace(/^#\/?/, '') || 'home').split('?')[0];
@@ -137,6 +147,7 @@
     document.querySelectorAll('[data-nav]').forEach((a) => a.classList.toggle('active', a.dataset.nav === p));
     if (p === 'touchdesigner' && !drawn.td) { drawTd(); drawn.td = 1; }
     if (p === 'video' && !drawn.video) { drawVideo(); drawn.video = 1; }
+    if (p === 'ai' && !drawn.ai) { drawAi(); drawn.ai = 1; }
     const v = $('#heroVideo');
     if (p === 'home') v.play().catch(() => {}); else v.pause();
     window.scrollTo(0, 0);

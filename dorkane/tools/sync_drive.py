@@ -113,7 +113,29 @@ if interactive_config.exists():
                 'sel': False, 'interactive': True, 'drive_only': True}
         td.append(item)
         by_id[file_id] = item
-data = {'reel': reel or prev.get('reel'), 'td': td, 'films': films or prev['films']}
+def ai_title(filename):
+    name = re.sub(r'^(עותק של )+', '', filename).strip()
+    name = re.sub(r'^\s*\d+[\s_-]+(?=\D)', '', name)
+    return VIDEO_EXT.sub('', name).strip() or filename
+
+ai = []
+ai_config = Path(__file__).with_name('ai-folder.txt')
+if ai_config.exists():
+    ai_root = ai_config.read_text(encoding='utf-8').strip()
+    if re.fullmatch(r'[\w-]+', ai_root) is None:
+        sys.exit('Invalid AI Works folder ID; catalog unchanged.')
+    ai_videos = list(public_videos(ai_root, set()))
+    duplicate_config = ai_config.with_name('ai-duplicates.json')
+    duplicates = json.loads(duplicate_config.read_text(encoding='utf-8')) if duplicate_config.exists() else {}
+    ai_names = {file_id: ai_title(filename) for filename, file_id in ai_videos}
+    seen_ai = set()
+    for filename, file_id in ai_videos:
+        if file_id in duplicates and ai_names.get(duplicates[file_id]) == ai_names[file_id]:
+            continue
+        if file_id not in seen_ai:
+            ai.append({'t': ai_names[file_id], 'id': file_id, 'drive_only': True})
+            seen_ai.add(file_id)
+data = {'reel': reel or prev.get('reel'), 'td': td, 'films': films or prev['films'], 'ai': ai}
 open('../data.js', 'w', encoding='utf-8').write(
     '// Built automatically from the Google Drive folder. Edit the Drive folder, not this file.\n'
     'window.SITE = ' + json.dumps(data, ensure_ascii=False, indent=1) + ';\n')
