@@ -526,12 +526,6 @@ window.SITE = {
  ],
  "films": [
   {
-   "t": "1.9",
-   "id": "1Dz3d4fkWKxUfIHnOhIt5p6VcPllrwYiE",
-   "kind": "film",
-   "m": 1
-  },
-  {
    "t": "Faith",
    "id": "1h6_m--W6yCjprLUqQn7hpwmObI2ErUBE",
    "kind": "film",
@@ -544,12 +538,6 @@ window.SITE = {
    "m": 1
   },
   {
-   "t": "Heavy materials",
-   "id": "1IIAy-AZTiYQ2clIHQNkgQ5N5ZvLxMLur",
-   "kind": "film",
-   "m": 1
-  },
-  {
    "t": "I dreamt I was a butterfly",
    "id": "1vb65cLfnFo1Gcm_NxBGef8_uoA472XfI",
    "kind": "film",
@@ -558,6 +546,18 @@ window.SITE = {
   {
    "t": "Kanaan",
    "id": "1BnNkCqENM3XTVVFhCehm9GfCa3tyAqQy",
+   "kind": "film",
+   "m": 1
+  },
+  {
+   "t": "Music clip",
+   "id": "1Dz3d4fkWKxUfIHnOhIt5p6VcPllrwYiE",
+   "kind": "film",
+   "m": 1
+  },
+  {
+   "t": "Music clip2",
+   "id": "1IIAy-AZTiYQ2clIHQNkgQ5N5ZvLxMLur",
    "kind": "film",
    "m": 1
   },
