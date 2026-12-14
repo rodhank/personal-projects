@@ -117,3 +117,9 @@ footer a:hover { color: var(--accent); }
 .player-help { margin-top: 12px; text-align: center; color: #aaa; font-size: 15px; }
 .player-help a { color: var(--accent); font-weight: 600; margin-inline-start: 6px; text-decoration: underline; text-underline-offset: 3px; }
 .player-help[hidden] { display: none; }
+
+/* The AI page mirrors the Drive hierarchy. */
+.ai-folder { margin-block: 12px 34px; }
+.ai-folder-title { text-align: right; margin: 0 clamp(18px, 4vw, 48px) 5px; font-size: clamp(20px, 3vw, 30px); }
+.ai-subfolder { margin-inline-start: clamp(12px, 3vw, 40px); border-inline-start: 1px solid var(--line); }
+.ai-subfolder .ai-folder-title { font-size: clamp(17px, 2.2vw, 22px); }

@@ -1133,5 +1133,54 @@ window.SITE = {
    "id": "1be82O7o85nLnswQd6ekn_pA598gLN42d",
    "drive_only": true
   }
- ]
+ ],
+ "aiFolders": {
+  "name": "",
+  "works": [],
+  "folders": [
+   {
+    "name": "ai works",
+    "works": [
+     "1K6oT9WUu1i-9VzXgKQfelvUBYJrdbS4q",
+     "1Js4UfaMEXcqcpkvSVlN1xGggn2zJE0NE",
+     "1lXEelKnUgDzY7L-3PT-0IjKS56-DY6c9"
+    ],
+    "folders": []
+   },
+   {
+    "name": "interactive ai",
+    "works": [
+     "1WDXjq15mOKLGdIqoQmHLmqMnjiNK14PK",
+     "1ddNdiZlo36OEUQF0COfgAZRr3YgJ_pqT",
+     "1Dyn8bWWf-yt7HgJaj5cf35DgLnT3Z8p5",
+     "1-afOkq7HGU2HR8M1PI05ZErlHmwPYKoU",
+     "186kqf0Sq74t8aPbsD7CIu147FsPiev2L",
+     "1svcTT0S7QzTWfEO1eZtzl2Uew8Q2xR5p",
+     "1TWMbIHVGbZTH6puVrtjIyHtysSHT1d4R",
+     "1VNzR8N06pAxbuHw8z3tONsbKPv0Om-1P",
+     "1n1A0pxhpsXXHUNhXENBIWN5fOOn73xbl",
+     "1hV9FT3ooBpE8MP91cNmWQjSCSXFmdSR2"
+    ],
+    "folders": [
+     {
+      "name": "לדבר עם דמות",
+      "works": [
+       "1Dyn8bWWf-yt7HgJaj5cf35DgLnT3Z8p5",
+       "1-afOkq7HGU2HR8M1PI05ZErlHmwPYKoU",
+       "186kqf0Sq74t8aPbsD7CIu147FsPiev2L"
+      ],
+      "folders": []
+     }
+    ]
+   },
+   {
+    "name": "movies",
+    "works": [
+     "1InBorrAL6tb9X_3EJOs7-h0VlYrw_u82",
+     "1be82O7o85nLnswQd6ekn_pA598gLN42d"
+    ],
+    "folders": []
+   }
+  ]
+ }
 };

@@ -115,7 +115,32 @@
   function drawAi() {
     const items = S.ai || [];
     const g = $('#aiGrid'); g.innerHTML = '';
-    items.forEach((it, i) => g.appendChild(card(it, items, i, true)));
+    const byId = new Map(items.map(it => [it.id, it]));
+    const addGrid = (parent, works) => {
+      if (!works.length) return;
+      const grid = document.createElement('div');
+      grid.className = 'grid films';
+      works.forEach((it, i) => grid.appendChild(card(it, works, i, true)));
+      parent.appendChild(grid);
+    };
+    const drawFolder = (folder, parent, depth) => {
+      const section = document.createElement('section');
+      section.className = 'ai-folder' + (depth > 1 ? ' ai-subfolder' : '');
+      const title = document.createElement('h' + Math.min(depth + 2, 6));
+      title.className = 'ai-folder-title';
+      title.dir = 'auto';
+      title.textContent = folder.name;
+      section.appendChild(title);
+      addGrid(section, folder.works.map(id => byId.get(id)).filter(Boolean));
+      folder.folders.forEach(child => drawFolder(child, section, depth + 1));
+      parent.appendChild(section);
+    };
+    if (S.aiFolders) {
+      addGrid(g, S.aiFolders.works.map(id => byId.get(id)).filter(Boolean));
+      S.aiFolders.folders.forEach(folder => drawFolder(folder, g, 1));
+    } else {
+      addGrid(g, items);
+    }
     $('#aiEmpty').hidden = items.length !== 0;
   }
   function drawChoices() {

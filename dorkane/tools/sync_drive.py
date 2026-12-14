@@ -118,24 +118,56 @@ def ai_title(filename):
     name = re.sub(r'^\s*\d+[\s_-]+(?=\D)', '', name)
     return VIDEO_EXT.sub('', name).strip() or filename
 
+def read_ai_tree(folder_id, name, visited):
+    if folder_id in visited:
+        return None
+    visited.add(folder_id)
+    entries = listing(folder_id)
+    videos = sorted(
+        ((filename, file_id) for kind, file_id, filename in entries
+         if kind == 'file' and VIDEO_EXT.search(filename)), key=lambda item: order_key(item[0]))
+    children = []
+    for kind, child_id, child_name in entries:
+        if kind == 'folder':
+            child = read_ai_tree(child_id, child_name, visited)
+            if child is not None:
+                children.append(child)
+    return {'name': name, 'videos': videos, 'folders': children}
+
+def flatten_ai_tree(node):
+    yield from node['videos']
+    for child in node['folders']:
+        yield from flatten_ai_tree(child)
+
+def ai_folder_catalog(node, reference):
+    return {'name': node['name'],
+            'works': list(dict.fromkeys(reference[file_id] for _, file_id in node['videos'])),
+            'folders': [ai_folder_catalog(child, reference) for child in node['folders']]}
+
 ai = []
+ai_folders = None
 ai_config = Path(__file__).with_name('ai-folder.txt')
 if ai_config.exists():
     ai_root = ai_config.read_text(encoding='utf-8').strip()
     if re.fullmatch(r'[\w-]+', ai_root) is None:
         sys.exit('Invalid AI Works folder ID; catalog unchanged.')
-    ai_videos = list(public_videos(ai_root, set()))
+    ai_tree = read_ai_tree(ai_root, '', set())
+    ai_videos = list(flatten_ai_tree(ai_tree))
     duplicate_config = ai_config.with_name('ai-duplicates.json')
     duplicates = json.loads(duplicate_config.read_text(encoding='utf-8')) if duplicate_config.exists() else {}
     ai_names = {file_id: ai_title(filename) for filename, file_id in ai_videos}
+    reference = {file_id: duplicates[file_id] if file_id in duplicates
+                 and ai_names.get(duplicates[file_id]) == name else file_id
+                 for file_id, name in ai_names.items()}
     seen_ai = set()
-    for filename, file_id in ai_videos:
-        if file_id in duplicates and ai_names.get(duplicates[file_id]) == ai_names[file_id]:
-            continue
-        if file_id not in seen_ai:
-            ai.append({'t': ai_names[file_id], 'id': file_id, 'drive_only': True})
-            seen_ai.add(file_id)
-data = {'reel': reel or prev.get('reel'), 'td': td, 'films': films or prev['films'], 'ai': ai}
+    for _, file_id in ai_videos:
+        canonical_id = reference[file_id]
+        if canonical_id not in seen_ai:
+            ai.append({'t': ai_names[canonical_id], 'id': canonical_id, 'drive_only': True})
+            seen_ai.add(canonical_id)
+    ai_folders = ai_folder_catalog(ai_tree, reference)
+data = {'reel': reel or prev.get('reel'), 'td': td, 'films': films or prev['films'],
+        'ai': ai, 'aiFolders': ai_folders}
 open('../data.js', 'w', encoding='utf-8').write(
     '// Built automatically from the Google Drive folder. Edit the Drive folder, not this file.\n'
     'window.SITE = ' + json.dumps(data, ensure_ascii=False, indent=1) + ';\n')
