@@ -549,6 +549,14 @@ window.SITE = {
    "drive_only": true
   },
   {
+   "t": "Face tracking",
+   "id": "1BWL14PJ5ZTEDbW1DdaTEIRI4tLx7GDVH",
+   "tag": "interactive",
+   "sel": false,
+   "interactive": true,
+   "drive_only": true
+  },
+  {
    "t": "Falling water   interactive stream",
    "id": "1J8_mkOVwIsQeMcjNivZTJp3qCt06ANta",
    "tag": "interactive",
