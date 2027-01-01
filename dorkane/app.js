@@ -6,6 +6,35 @@
   const MEDIA = 'https://github.com/rodhank/personal-projects/releases/download/dorkane-media/';
   const LOCAL = { showcase: { t: 'שואוקייס — דור קנה', src: 'media/showcase.mp4' } };
 
+  // ---------------- one card per video
+  // The same file sits in several Drive folders under different names. Each row is one video:
+  // [the copy to keep, its title, the other copies]. The kept one shows in every tab any copy was in.
+  const SAME = [
+    ['1StI-U29wzQAcdwWiL7n6uHiDYFve0wCj', 'Faces in motion', '144FMocAD-9Fd9xiyM7LeXhYiHsTDZU6M'],
+    ['179KD6W5GbsHuyygyyjf3gqrRYwOsow8x', 'Menurakinect', '1EcC_Qk3l0W_rv7l5GvfgT2ATpXoulGFD'],
+    ['1VuJMn-yywwOUJK7UpsKWbHMVY1SZeSfZ', 'Particle drift', '1AKWjnZcH7wCjEpfcoQ1n5SwMZG1X6kkx'],
+    ['1mwNqGmorC5cVyMu8HvcuzT8cVIclulim', 'Signal web', '16pf5JEAR6UrmefbCysEgCj5ObT7L039r'],
+    ['1XYK5Hu4VdCIdMRUdoCQdNBskWtp0403G', 'AI with music 2', '1YSvulaubmmVRLCKvjyeES2CxyZVyO0VH'],
+    ['1ZziXd_jQvNisyM6NdnHW969hFj2vo-zF', 'The bleeding heart', '1TKavOVOj6aDWjgv6s5HT_Gy_yERDSPHu'],
+    ['1k7XpAOFQYLndhPnzgmplFarC98bcI5RX', 'Luminous rhythms', '1D8igNdIwaWy4YUBLUEWsz8yM9mwiHi3e'],
+    ['1jIzTrd87CzQaWOx6cwPceu1iQDYnbOoh', 'Miami after dark', '1DRIlRLZwEik_N9B4T7YLxrhaHUPtULWq'],
+    ['1hAECsDZs-_e3IhD5aodBpwPRIleDnBX8', 'Particle pulse', '1jW9WwXsnQmyoFItmDVGKz8mKdCDoftqo'],
+    ['1cYXkbSeucnq3E_d0jW_fhh68x2TcWPBH', 'Pulse loop', '13QDuoNLgFa2OPwlyPw00PXKIgQhpLBM2'],
+    ['1IAiJoSYgQ606EaLwVzNSayn_g4UQ5af4', 'זיכרונות', '1hgh2QD2TwWMn2yOTzdtsP4Vn8UH5wbqv'],
+    ['1mkCHByF2llvQMe4mrdcxd16VlyVsuDbn', 'Dissolve – live disappearance', '1sQnik9yF_Qyj4O1uiKIS4yKNDMuEaYzo'],
+    ['18CTVAG-pKz4JEXm2ya17Jy2tnElYZsIV', 'Mutations – Live AI transformation', '10k2FVYq1tIDh4FcW0GMaAYONVuJFSySn'],
+    ['1BWL14PJ5ZTEDbW1DdaTEIRI4tLx7GDVH', 'Face tracking', '12NvRyHwNSZlWneAOMKASXwhBP1BKdqtv'],
+  ];
+  for (const [keepId, title, ...copies] of SAME) {
+    const all = S.td.filter((x) => x.id === keepId || copies.includes(x.id));
+    if (!all.length) continue;
+    const keep = all.find((x) => x.id === keepId) || all[0];
+    keep.t = title;
+    keep.sel = all.some((x) => x.sel);
+    if (all.some((x) => x.interactive)) keep.interactive = true;
+    S.td = S.td.filter((x) => x === keep || !all.includes(x));
+  }
+
   // ---------------- player (Google Drive preview for works, local file for the showcase)
   let list = [], idx = 0;
   function open(items, i) {
@@ -84,8 +113,16 @@
     '1hSfcwhF-A6_QimCzjc_fUVTylxdNo5cC',   // Mutations - Mixed AI Looks
     '1ScQWNAb5OL2yIaPzPlSgME2xwR5pyu9l',   // Picasso Portrait
     '10TvBIX8hO28uoqd081nZAugTTu2-qcLi',   // AI Props
-    '144FMocAD-9Fd9xiyM7LeXhYiHsTDZU6M',   // Faces in Motion
+    '1StI-U29wzQAcdwWiL7n6uHiDYFve0wCj',   // Faces in motion
     '1XYK5Hu4VdCIdMRUdoCQdNBskWtp0403G',   // AI with music 2
+    '1v0ZHyerDDueFY3-XVJLgnowuGZsnnP4w',   // Dancing Cactus
+    '1jpybHOzkENVHM3R-JfnhazrvsjMEsqfZ',   // Dancing Purple Micro
+    '13121WIM2MezRLceBJmzycFe6mQFaUaEr',   // Digital Puppet
+    '1kJQUQr9MwWXAFiwANPqPeHE1s7uBP9UA',   // Jujutsu Kaisen - showcase
+    '11CYAkiAoNr_i0sg8Gd0C-XwjciiA0yNX',   // Gojo
+    '1X7c1p-RA3Xh6si_zxV-nG_xcOvctvaSL',   // Jogo
+    '1G47bgj1fVRhaTeO_hk3EBKNo-xEJRDDQ',   // Mahito
+    '1aY1dtpMjf7T0U2eYjCAQ_4XossZ78fze',   // Sukuna
   ];
   const aiKey = (t) => t.toLowerCase().replace(/\bfinal\b/g, '').replace(/[^a-z0-9\u0590-\u05ff]/g, '');
   const AI_NAMES = {   // file names that need a nicer title
@@ -95,6 +132,12 @@
     canadiansamsonwithcredit: 'Canadian Samson', mutationsliveaitransformation: 'Mutations – Live AI transformation',
     mutationsmixedailooks: 'Mutations – Mixed AI looks', picassoportraitlivecubistlook: 'Picasso portrait – Live cubist look',
     aipropsinteractiveobjects: 'AI props – Interactive objects',
+    dancingcactuscharactertransformation: 'Dancing cactus – Character transformation',
+    dancingpurplemicrocharactertransformation: 'Dancing purple micro – Character transformation',
+    digitalpuppetmotioncontroldemo: 'Digital puppet – Motion control',
+    jujutsukaisendomainexpansionshowcase: 'Jujutsu Kaisen – Domain expansion showcase',
+    gojounlimitedvoid: 'Gojo – Unlimited void', jogocoffinoftheironmountain: 'Jogo – Coffin of the iron mountain',
+    mahitoselfembodimentofperfection: 'Mahito – Self-embodiment of perfection', sukunamalevolentshrine: 'Sukuna – Malevolent shrine',
   };
   function aiWorks() {
     const every = S.td.concat(S.films), ai = S.ai || [];
@@ -157,6 +200,13 @@
       works.forEach((it, i) => grid.appendChild(card(it, works, i, true)));
       parent.appendChild(grid);
     };
+    const inside = (folder) => folder.folders.flatMap((f) => f.works.concat(inside(f)));
+    const shown = new Set();   // each video once on the page, in its most specific folder
+    const worksIn = (folder) => {
+      const deeper = new Set(inside(folder).map((id) => byId.get(id)).filter(Boolean).map((x) => aiKey(x.t)));
+      return folder.works.map((id) => byId.get(id)).filter(Boolean)
+        .filter((x) => { const k = aiKey(x.t); return !deeper.has(k) && !shown.has(k) && shown.add(k); });
+    };
     const drawFolder = (folder, parent, depth) => {
       const section = document.createElement('section');
       section.className = 'ai-folder' + (depth > 1 ? ' ai-subfolder' : '');
@@ -165,12 +215,12 @@
       title.dir = 'auto';
       title.textContent = folder.name;
       section.appendChild(title);
-      addGrid(section, folder.works.map(id => byId.get(id)).filter(Boolean));
+      addGrid(section, worksIn(folder));
       folder.folders.forEach(child => drawFolder(child, section, depth + 1));
       parent.appendChild(section);
     };
     if (S.aiFolders) {
-      addGrid(g, S.aiFolders.works.map(id => byId.get(id)).filter(Boolean));
+      addGrid(g, worksIn(S.aiFolders));
       // Feature movies first on the site; leave the Drive order untouched.
       const isMovies = folder => folder.name.trim().toLowerCase() === 'movies';
       const folders = S.aiFolders.folders;
