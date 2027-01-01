@@ -160,7 +160,12 @@
     ['sound', 'מגיב לסאונד', (x) => x.tag === 'sound'],
     ['abstract', 'אבסטרקט', (x) => x.tag === 'abstract'],
   ];
-  const worksOf = (k) => k === 'ai' ? aiWorks() : S.td.filter(FILTERS.find((f) => f[0] === k)[2]);
+  const FIRST = ['facetracking'];   // works that open the AI and Interactive tabs, in this order
+  const rank = (x) => { const i = FIRST.indexOf(aiKey(x.t)); return i < 0 ? FIRST.length : i; };
+  const worksOf = (k) => {
+    const works = k === 'ai' ? aiWorks() : S.td.filter(FILTERS.find((f) => f[0] === k)[2]);
+    return LINKED.includes(k) ? works.sort((a, b) => rank(a) - rank(b)) : works;
+  };
   const LINKED = ['interactive', 'ai'];   // filters with an address of their own
   let filter = 'sel';
   function drawTd() {
