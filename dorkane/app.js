@@ -75,32 +75,66 @@
     return b;
   }
 
+  // Everything made with AI or based on AI, from all over the site: the film first, then the
+  // AI Drive folder (S.ai, so it follows the sync), then AI works that live in other lists.
+  // To add a work by hand, put its Drive id in AI_MORE.
+  const AI_FILM = '1vb65cLfnFo1Gcm_NxBGef8_uoA472XfI';   // I dreamt I was a butterfly
+  const AI_MORE = [
+    '18CTVAG-pKz4JEXm2ya17Jy2tnElYZsIV',   // Mutations - Live AI Transformation
+    '1hSfcwhF-A6_QimCzjc_fUVTylxdNo5cC',   // Mutations - Mixed AI Looks
+    '1ScQWNAb5OL2yIaPzPlSgME2xwR5pyu9l',   // Picasso Portrait
+    '10TvBIX8hO28uoqd081nZAugTTu2-qcLi',   // AI Props
+    '144FMocAD-9Fd9xiyM7LeXhYiHsTDZU6M',   // Faces in Motion
+    '1XYK5Hu4VdCIdMRUdoCQdNBskWtp0403G',   // AI with music 2
+  ];
+  const aiKey = (t) => t.toLowerCase().replace(/\bfinal\b/g, '').replace(/[^a-z0-9\u0590-\u05ff]/g, '');
+  const AI_NAMES = {   // file names that need a nicer title
+    aiwithmusic: 'AI with music', liquidfluo: 'Liquid fluo', memory8: 'Memory 8', aidrawings: 'AI drawings',
+    aitalkwithbuttonlive: 'AI talk – button', aitalkwithvoicelive: 'AI talk – voice', facetracking: 'Face tracking',
+    faceswap: 'Face swap', livefaceswap: 'Live face swap', liveshapeswap: 'Live shape swap', masks: 'Masks',
+    canadiansamsonwithcredit: 'Canadian Samson', mutationsliveaitransformation: 'Mutations – Live AI transformation',
+    mutationsmixedailooks: 'Mutations – Mixed AI looks', picassoportraitlivecubistlook: 'Picasso portrait – Live cubist look',
+    aipropsinteractiveobjects: 'AI props – Interactive objects',
+  };
+  function aiWorks() {
+    const every = S.td.concat(S.films), ai = S.ai || [];
+    const movieFolder = ((S.aiFolders || {}).folders || []).find((f) => f.name.trim().toLowerCase() === 'movies');
+    const movies = movieFolder ? movieFolder.works : [];
+    const pool = S.films.filter((x) => x.id === AI_FILM)
+      .concat(ai.filter((x) => movies.includes(x.id)), AI_MORE.map((id) => every.find((x) => x.id === id)).filter(Boolean),
+        ai.filter((x) => !movies.includes(x.id)));
+    const seen = new Set();   // the same work can sit in several Drive folders: show it once
+    return pool.filter((x) => { const k = aiKey(x.t); return !seen.has(k) && seen.add(k); })
+      .map((x) => Object.assign({}, x, { t: AI_NAMES[aiKey(x.t)] || x.t }));
+  }
+
   // TouchDesigner page with simple filters
   const FILTERS = [
     ['sel', 'נבחרות', (x) => x.sel],
     ['all', 'הכל', () => true],
     ['interactive', 'Interactive', (x) => x.interactive === true],
+    ['ai', 'AI', null],   // not only TouchDesigner: see aiWorks()
     ['sound', 'מגיב לסאונד', (x) => x.tag === 'sound'],
     ['abstract', 'אבסטרקט', (x) => x.tag === 'abstract'],
   ];
+  const worksOf = (k) => k === 'ai' ? aiWorks() : S.td.filter(FILTERS.find((f) => f[0] === k)[2]);
+  const LINKED = ['interactive', 'ai'];   // filters with an address of their own
   let filter = 'sel';
   function drawTd() {
     const chips = $('#tdChips'); chips.innerHTML = '';
-    for (const [k, label, fn] of FILTERS) {
+    for (const [k, label] of FILTERS) {
       const c = document.createElement('button');
       c.className = 'chip' + (k === filter ? ' on' : '');
       c.innerHTML = label + '<span class="n"></span>';
-      c.querySelector('.n').textContent = S.td.filter(fn).length;
+      c.querySelector('.n').textContent = worksOf(k).length;
       c.onclick = () => {
         filter = k;
-        if (k === 'interactive') history.replaceState(null, '', '#/touchdesigner/interactive');
-        else if (location.hash === '#/touchdesigner/interactive') history.replaceState(null, '', '#/touchdesigner');
+        history.replaceState(null, '', '#/touchdesigner' + (LINKED.includes(k) ? '/' + k : ''));
         drawTd();
       };
       chips.appendChild(c);
     }
-    const fn = FILTERS.find((f) => f[0] === filter)[2];
-    const items = S.td.filter(fn);
+    const items = worksOf(filter);
     const g = $('#tdGrid'); g.innerHTML = '';
     items.forEach((it, i) => g.appendChild(card(it, items, i)));
   }
@@ -166,10 +200,10 @@
   function route() {
     const h = (location.hash.replace(/^#\/?/, '') || 'home').split('?')[0];
     if (h === 'choose') return;
-    const interactiveRoute = h === 'touchdesigner/interactive';
-    const p = interactiveRoute ? 'touchdesigner' : (pages.includes(h) ? h : 'home');
-    if (interactiveRoute && filter !== 'interactive') {
-      filter = 'interactive';
+    const linked = LINKED.find((k) => h === 'touchdesigner/' + k);
+    const p = linked ? 'touchdesigner' : (pages.includes(h) ? h : 'home');
+    if (linked && filter !== linked) {
+      filter = linked;
       drawn.td = 0;
     }
     pages.forEach((x) => { $('#page-' + x).hidden = x !== p; });
