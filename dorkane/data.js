@@ -749,86 +749,6 @@ window.SITE = {
    "drive_only": true
   },
   {
-   "t": "Faces in motion",
-   "id": "144FMocAD-9Fd9xiyM7LeXhYiHsTDZU6M",
-   "tag": "interactive",
-   "sel": false,
-   "interactive": true,
-   "drive_only": true
-  },
-  {
-   "t": "Luminous rhythms",
-   "id": "1D8igNdIwaWy4YUBLUEWsz8yM9mwiHi3e",
-   "tag": "interactive",
-   "sel": false,
-   "interactive": true,
-   "drive_only": true
-  },
-  {
-   "t": "Memories   זיכרונות",
-   "id": "1hgh2QD2TwWMn2yOTzdtsP4Vn8UH5wbqv",
-   "tag": "interactive",
-   "sel": false,
-   "interactive": true,
-   "drive_only": true
-  },
-  {
-   "t": "Miami after dark",
-   "id": "1DRIlRLZwEik_N9B4T7YLxrhaHUPtULWq",
-   "tag": "interactive",
-   "sel": false,
-   "interactive": true,
-   "drive_only": true
-  },
-  {
-   "t": "Particle drift",
-   "id": "1AKWjnZcH7wCjEpfcoQ1n5SwMZG1X6kkx",
-   "tag": "interactive",
-   "sel": false,
-   "interactive": true,
-   "drive_only": true
-  },
-  {
-   "t": "Particle pulse",
-   "id": "1jW9WwXsnQmyoFItmDVGKz8mKdCDoftqo",
-   "tag": "interactive",
-   "sel": false,
-   "interactive": true,
-   "drive_only": true
-  },
-  {
-   "t": "Pulse loop",
-   "id": "13QDuoNLgFa2OPwlyPw00PXKIgQhpLBM2",
-   "tag": "interactive",
-   "sel": false,
-   "interactive": true,
-   "drive_only": true
-  },
-  {
-   "t": "Signal web",
-   "id": "16pf5JEAR6UrmefbCysEgCj5ObT7L039r",
-   "tag": "interactive",
-   "sel": false,
-   "interactive": true,
-   "drive_only": true
-  },
-  {
-   "t": "Starlit faces",
-   "id": "1YSvulaubmmVRLCKvjyeES2CxyZVyO0VH",
-   "tag": "interactive",
-   "sel": false,
-   "interactive": true,
-   "drive_only": true
-  },
-  {
-   "t": "The bleeding heart",
-   "id": "1TKavOVOj6aDWjgv6s5HT_Gy_yERDSPHu",
-   "tag": "interactive",
-   "sel": false,
-   "interactive": true,
-   "drive_only": true
-  },
-  {
    "t": "Gojo   unlimited void",
    "id": "11CYAkiAoNr_i0sg8Gd0C-XwjciiA0yNX",
    "tag": "interactive",
@@ -935,6 +855,86 @@ window.SITE = {
   {
    "t": "Particle field   background reveal",
    "id": "1fX2UHrsEqkFv2FHp08LxCycL0l4-mm5B",
+   "tag": "interactive",
+   "sel": false,
+   "interactive": true,
+   "drive_only": true
+  },
+  {
+   "t": "Faces in motion",
+   "id": "144FMocAD-9Fd9xiyM7LeXhYiHsTDZU6M",
+   "tag": "interactive",
+   "sel": false,
+   "interactive": true,
+   "drive_only": true
+  },
+  {
+   "t": "Luminous rhythms",
+   "id": "1D8igNdIwaWy4YUBLUEWsz8yM9mwiHi3e",
+   "tag": "interactive",
+   "sel": false,
+   "interactive": true,
+   "drive_only": true
+  },
+  {
+   "t": "Memories   זיכרונות",
+   "id": "1hgh2QD2TwWMn2yOTzdtsP4Vn8UH5wbqv",
+   "tag": "interactive",
+   "sel": false,
+   "interactive": true,
+   "drive_only": true
+  },
+  {
+   "t": "Miami after dark",
+   "id": "1DRIlRLZwEik_N9B4T7YLxrhaHUPtULWq",
+   "tag": "interactive",
+   "sel": false,
+   "interactive": true,
+   "drive_only": true
+  },
+  {
+   "t": "Particle drift",
+   "id": "1AKWjnZcH7wCjEpfcoQ1n5SwMZG1X6kkx",
+   "tag": "interactive",
+   "sel": false,
+   "interactive": true,
+   "drive_only": true
+  },
+  {
+   "t": "Particle pulse",
+   "id": "1jW9WwXsnQmyoFItmDVGKz8mKdCDoftqo",
+   "tag": "interactive",
+   "sel": false,
+   "interactive": true,
+   "drive_only": true
+  },
+  {
+   "t": "Pulse loop",
+   "id": "13QDuoNLgFa2OPwlyPw00PXKIgQhpLBM2",
+   "tag": "interactive",
+   "sel": false,
+   "interactive": true,
+   "drive_only": true
+  },
+  {
+   "t": "Signal web",
+   "id": "16pf5JEAR6UrmefbCysEgCj5ObT7L039r",
+   "tag": "interactive",
+   "sel": false,
+   "interactive": true,
+   "drive_only": true
+  },
+  {
+   "t": "Starlit faces",
+   "id": "1YSvulaubmmVRLCKvjyeES2CxyZVyO0VH",
+   "tag": "interactive",
+   "sel": false,
+   "interactive": true,
+   "drive_only": true
+  },
+  {
+   "t": "The bleeding heart",
+   "id": "1TKavOVOj6aDWjgv6s5HT_Gy_yERDSPHu",
    "tag": "interactive",
    "sel": false,
    "interactive": true,
@@ -1074,13 +1074,18 @@ window.SITE = {
    "drive_only": true
   },
   {
-   "t": "Basalt Bridge - Interactive Floor Game Demo",
-   "id": "1WDXjq15mOKLGdIqoQmHLmqMnjiNK14PK",
+   "t": "ai drawings",
+   "id": "1ddNdiZlo36OEUQF0COfgAZRr3YgJ_pqT",
    "drive_only": true
   },
   {
-   "t": "ai drawings",
-   "id": "1ddNdiZlo36OEUQF0COfgAZRr3YgJ_pqT",
+   "t": "AI Props - Interactive Objects",
+   "id": "1vBsjLrdezw5xLA--vnNwnkqug4AU2lmt",
+   "drive_only": true
+  },
+  {
+   "t": "AI Props - Interactive Objects",
+   "id": "1UIEYWGMT71AqjbHEQ_cVWvOBWgye8x9D",
    "drive_only": true
   },
   {
@@ -1096,6 +1101,11 @@ window.SITE = {
   {
    "t": "face tracking",
    "id": "186kqf0Sq74t8aPbsD7CIu147FsPiev2L",
+   "drive_only": true
+  },
+  {
+   "t": "Faces in Motion",
+   "id": "1I3r08zrbfWzk7QesLz-LIBw8fRLxY43T",
    "drive_only": true
   },
   {
@@ -1119,8 +1129,33 @@ window.SITE = {
    "drive_only": true
   },
   {
-   "t": "Wind Courier - Glider Game Demo",
-   "id": "1hV9FT3ooBpE8MP91cNmWQjSCSXFmdSR2",
+   "t": "Mutations - Live AI Transformation",
+   "id": "1xmlUEhuWLNl_sVTbU0A247EEOKEqew3t",
+   "drive_only": true
+  },
+  {
+   "t": "Mutations - Live AI Transformation",
+   "id": "1KRq3d7s9vt_gnyh5fTZlnTIvJPWZJfkO",
+   "drive_only": true
+  },
+  {
+   "t": "Mutations - Mixed AI Looks",
+   "id": "1PVGQz9gJh1lo8kXbj0lmM9j-L3jMqX6r",
+   "drive_only": true
+  },
+  {
+   "t": "Mutations - Mixed AI Looks",
+   "id": "1557904ZcGAstxr5T2TFx8eaS3elffZFk",
+   "drive_only": true
+  },
+  {
+   "t": "Picasso Portrait - Live Cubist Look",
+   "id": "1yyJ-zbAhgwLjEaZZX2jieM7KI5wtN4FK",
+   "drive_only": true
+  },
+  {
+   "t": "Picasso Portrait - Live Cubist Look",
+   "id": "1RI-DbqcsidBIHK-DQVOimRluhHwPyMzB",
    "drive_only": true
   },
   {
@@ -1150,16 +1185,23 @@ window.SITE = {
    {
     "name": "interactive ai",
     "works": [
-     "1WDXjq15mOKLGdIqoQmHLmqMnjiNK14PK",
      "1ddNdiZlo36OEUQF0COfgAZRr3YgJ_pqT",
+     "1vBsjLrdezw5xLA--vnNwnkqug4AU2lmt",
+     "1UIEYWGMT71AqjbHEQ_cVWvOBWgye8x9D",
      "1Dyn8bWWf-yt7HgJaj5cf35DgLnT3Z8p5",
      "1-afOkq7HGU2HR8M1PI05ZErlHmwPYKoU",
      "186kqf0Sq74t8aPbsD7CIu147FsPiev2L",
+     "1I3r08zrbfWzk7QesLz-LIBw8fRLxY43T",
      "1svcTT0S7QzTWfEO1eZtzl2Uew8Q2xR5p",
      "1TWMbIHVGbZTH6puVrtjIyHtysSHT1d4R",
      "1VNzR8N06pAxbuHw8z3tONsbKPv0Om-1P",
      "1n1A0pxhpsXXHUNhXENBIWN5fOOn73xbl",
-     "1hV9FT3ooBpE8MP91cNmWQjSCSXFmdSR2"
+     "1xmlUEhuWLNl_sVTbU0A247EEOKEqew3t",
+     "1KRq3d7s9vt_gnyh5fTZlnTIvJPWZJfkO",
+     "1PVGQz9gJh1lo8kXbj0lmM9j-L3jMqX6r",
+     "1557904ZcGAstxr5T2TFx8eaS3elffZFk",
+     "1yyJ-zbAhgwLjEaZZX2jieM7KI5wtN4FK",
+     "1RI-DbqcsidBIHK-DQVOimRluhHwPyMzB"
     ],
     "folders": [
      {
